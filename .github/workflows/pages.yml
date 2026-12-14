@@ -1,4 +1,4 @@
-name: Isolated Dachnye page scroll hotfix October 27
+name: Isolated game release
 on:
   workflow_dispatch:
 permissions:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: github-pages
-          run-id: 48394927242
+          run-id: 48404818037
           github-token: ${{ github.token }}
           path: previous-artifact
       - name: Restore exact currently published site
@@ -34,22 +34,10 @@ jobs:
           path: site
           include-hidden-files: true
           retention-days: 30
-      - name: Overlay explicit game release folders
+      - name: Overlay only Sudoku release
         run: |
-          cp -a release-web/. site/dachnye-tainy/
-          cp -a release-candidate/. site/dachnye-tainy/vk/
-          mkdir -p site/durak
-          cp -a release-durak/. site/durak/
-          mkdir -p site/checkers site/2048
-          cp -a release-checkers/. site/checkers/
-          cp -a release-2048/. site/2048/
-          mkdir -p site/solitaire
-          cp -a release-solitaire/. site/solitaire/
-          for game in sudoku thousand hearts domino backgammon mahjong battleship minesweeper jam balloons filword cats weather pie bees; do
-            mkdir -p "site/$game"
-            cp -a "release-$game/." "site/$game/"
-          done
-          node tools/verify-production-baseline.mjs site --except=dachnye-tainy/,durak/,checkers/,2048/,solitaire/,sudoku/,thousand/,hearts/,domino/,backgammon/,mahjong/,battleship/,minesweeper/,jam/,balloons/,filword/,cats/,weather/,pie/,bees/
+          cp -a release-sudoku/. site/sudoku/
+          node tools/verify-production-baseline.mjs site --except=sudoku/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
