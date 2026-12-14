@@ -28,6 +28,7 @@ jobs:
           mkdir site
           tar -xf previous-artifact/artifact.tar -C site
           node tools/verify-production-baseline.mjs site
+          cp -a site preserved-site
       - uses: actions/upload-artifact@v4
         with:
           name: previous-production-site
@@ -37,7 +38,7 @@ jobs:
       - name: Overlay only Sudoku release
         run: |
           cp -a release-sudoku/. site/sudoku/
-          node tools/verify-production-baseline.mjs site --except=sudoku/
+          node tools/verify-sudoku-overlay.mjs preserved-site site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
